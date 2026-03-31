@@ -1,0 +1,7 @@
+{
+  "name": "ProyectoDam",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

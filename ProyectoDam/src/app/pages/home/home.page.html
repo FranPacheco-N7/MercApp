@@ -1,0 +1,105 @@
+<ion-header>
+  <app-header></app-header>
+</ion-header>
+<ion-content class="ion-padding">
+
+  <h2 class="titulo-home">Bienvenido a MercApp</h2>
+  <p class="subtitulo-home">¿Qué quieres hacer hoy?</p>
+
+  <!-- Tarjetas estilo dashboard -->
+
+
+ <!-- Contenedor de botones en dos columnas -->
+  <div class="botones-home">
+    
+    <ion-card button [routerLink]="['/perfil', idUsuario]"  class="card-home">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="person-outline" size="large"></ion-icon>
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        Ir a mi perfil
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card button routerLink="/bandeja-entrada" routerDirection="forward" class="card-home">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="chatbubble-outline" size="large"></ion-icon>
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        Mis chats
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+  <ion-card routerLink="/comprar" class="card-home" >
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="cart-outline" size="large"></ion-icon>
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Comprar productos
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card  button routerLink="/mis-ventas" class="card-home">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="pricetag-outline" size="large"></ion-icon>
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Ver mis ventas
+    </ion-card-content>
+  </ion-card>
+
+  <!-- NUEVA SECCIÓN: Últimos comentarios [METER MAS TARDE ADQUIRIENDO DATOS y usando ngFor] -->
+  <h2 class="titulo-home" style="margin-top: 40px;">Últimos comentarios de los usuarios</h2>
+
+
+
+
+  <!-- Reseñas recibidas -->
+  <h3>Reseñas recibidas</h3>
+  <ion-list>
+    <ion-item *ngFor="let resena of resenasRecibidas">
+      <ion-thumbnail slot="start">
+        <a [routerLink]="['/producto', resena.productoId]">
+          <img [src]="resena.imagenProducto" alt="Producto"/>
+        </a>
+      </ion-thumbnail>
+      <ion-label>
+       <h3>
+  <a [routerLink]="['/usuario', resena.usuarioId]" class="no-link-style">
+
+     {{ resena.usuarioNick }}
+
+<h4>
+  <span class="estrellas">
+    <ng-container *ngFor="let estrella of [1,2,3,4,5]">
+      <span *ngIf="estrella <= resena.puntuacion">⭐️</span>
+      <span *ngIf="estrella > resena.puntuacion">☆</span>
+    </ng-container>
+  </span>
+</h4>
+
+   
+
+  </a>
+</h3>
+<a [routerLink]="['/producto', resena.productoId]" class="no-link-style">
+        <p><small>{{ resena.fecha }}</small></p>
+        <p><em>{{ resena.comentario }}</em></p>
+        </a>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+<!---->
+  
+</ion-content>
+

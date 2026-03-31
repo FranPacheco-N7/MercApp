@@ -1,0 +1,87 @@
+.producto-imagen {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.producto-imagen img {
+  max-width: 100%;
+  border-radius: 10px;
+  height: 150px;
+  object-fit: cover;
+}
+
+.producto-info {
+  margin: 15px 0;
+  text-align: center;
+
+  h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+
+  .estado {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+  }
+
+  .precio {
+    font-size: 20px;
+    font-weight: bold;
+    color: green;
+  }
+}
+
+.usuario-card {
+  margin: 10px 0;
+}
+
+.usuario-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.usuario-imagen {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.usuario-texto {
+  flex: 1;
+  margin-left: 10px;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .estrellas {
+    margin: 2px 0 0 0;
+    font-size: 14px;
+    color: #f5a623; /* color dorado para estrellas */
+  }
+}
+
+.chat-btn {
+  margin-left: 10px;
+}
+
+.descripcion-card {
+  margin: 10px 0;
+}
+
+.boton-comprar {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  padding: 10px 0;
+  background: white;
+}
+
+ion-content {
+  --padding-top: 80px; /* o lo que necesites */
+}

@@ -1,0 +1,63 @@
+<ion-header>
+  <app-header></app-header>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Header usuario -->
+  <div class="header-bandeja">
+    <ion-avatar>
+      <img src="assets/perfil.png" />
+    </ion-avatar>
+    <h2>Bandeja de entrada de Fran</h2>
+  </div>
+
+  <!-- Lista de conversaciones -->
+  <ion-list>
+
+    <ion-item
+      button routerLink="/conversacion"
+      routerDirection="forward"
+    >
+      <!-- Foto usuario -->
+      <ion-avatar slot="start">
+        <img src="assets/usuario.png" />
+      </ion-avatar>
+
+      <!-- Info conversación -->
+      <ion-label>
+        <h3>Usuario123</h3>
+        <p class="ultimo-mensaje">
+          ¿Te parece bien ese precio?
+        </p>
+      </ion-label>
+
+      <!-- Foto producto -->
+      <ion-thumbnail slot="end">
+        <img src="assets/lavadora.jpg" />
+      </ion-thumbnail>
+    </ion-item>
+
+    <ion-item
+       button routerLink="/conversacion" routerDirection="forward"
+       class="chat-item"
+    >
+      <ion-avatar slot="start">
+        <img src="assets/usuario.png" />
+      </ion-avatar>
+
+      <ion-label>
+        <h3>Usuario456</h3>
+        <p class="ultimo-mensaje">
+          Puedo recogerlo mañana
+        </p>
+      </ion-label>
+
+      <ion-thumbnail slot="end">
+        <img src="assets/movil.jpg" />
+      </ion-thumbnail>
+    </ion-item>
+
+  </ion-list>
+
+</ion-content>

@@ -1,0 +1,96 @@
+<ion-header>
+  <app-header></app-header>
+</ion-header>
+<ion-content>
+
+  <!-- Header del vendedor -->
+  <div class="vendedor-header ion-padding">
+    <ion-avatar class="vendedor-avatar">
+      <img [src]="usuario.foto || 'assets/default-user.png'" />
+    </ion-avatar>
+
+    <h2 class="vendedor-nombre">
+      {{ usuario.nombre }}
+    </h2>
+  </div>
+
+  <!-- Lista scrolleable de productos -->
+
+  <div class="titulo-lista">
+    <h3>Lista de productos vendidos</h3>
+  </div>
+
+  <!-- Filtros -->
+<ion-card class="filtros-card">
+  <ion-item>
+    <ion-label>Estado</ion-label>
+    <ion-select
+      placeholder="Todos"
+      [(ngModel)]="filtroEstado"
+      (ionChange)="aplicarFiltros()"
+    >
+      <ion-select-option value="">Todos</ion-select-option>
+      <ion-select-option value="en venta">En venta</ion-select-option>
+      <ion-select-option value="vendido">Vendido</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+   <ion-item>
+  <ion-label position="stacked">(Desde) Fecha</ion-label>
+  <ion-input
+    type="date"
+    [(ngModel)]="filtroFecha"
+    (ionChange)="aplicarFiltros()"
+  ></ion-input>
+</ion-item>
+</ion-card>
+
+<p class="contador">
+  Mostrando {{ productosFiltrados.length }} productos
+</p>
+  <ion-list lines="none">
+
+    <ion-item
+  *ngFor="let producto of productosFiltrados"
+  class="producto-item"
+>
+
+      <!-- Foto del producto -->
+      <ion-thumbnail slot="start" class="producto-foto">
+        <img [src]="producto.foto || 'assets/default-product.png'" />
+      </ion-thumbnail>
+
+      <!-- Info del producto -->
+      <ion-label>
+      <ion-label>
+      <div class="producto-header">
+        <h3 class="producto-nombre">
+        {{ producto.nombre }}
+       </h3>
+
+      <span class="producto-fecha">
+      {{ producto.fechaPublicacion }}
+      </span>
+      </div>
+    </ion-label>
+
+        <p class="producto-precio">
+          {{ producto.precio }} €
+        </p>
+
+        <p
+          class="producto-estado"
+          [ngClass]="{
+            'vendido': producto.estado === 'vendido',
+            'en-venta': producto.estado === 'en venta'
+          }"
+        >
+          {{ producto.estado | uppercase }}
+        </p>
+      </ion-label>
+
+    </ion-item>
+
+  </ion-list>
+
+</ion-content>

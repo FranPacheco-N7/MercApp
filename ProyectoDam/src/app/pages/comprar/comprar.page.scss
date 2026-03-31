@@ -1,0 +1,52 @@
+ion-content {
+  --padding-top: 80px; /* o lo que necesites */
+}
+
+/* Barra de búsqueda fija */
+.search-bar {
+  position: sticky;
+  top: 56px;     /* Para quedar debajo del header */
+  z-index: 20;
+  background: white;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+}
+
+/* Icono lupa */
+.icono {
+  font-size: 20px;
+  margin-left: 10px;
+  color: #666;
+}
+
+/* Input */
+.input-busqueda {
+  border: none;
+  outline: none;
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+}
+
+/* Lista de categorías */
+.lista-categorias {
+  margin-top: 20px;
+}
+
+.categoria-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e1e1e1;
+}
+
+.categoria-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 12px;
+}

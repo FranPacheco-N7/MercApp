@@ -1,0 +1,29 @@
+.header-bandeja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.header-bandeja ion-avatar {
+  width: 180px;
+  height: 180px;
+  margin-top: 30px;
+}
+
+.header-bandeja h2 {
+  font-weight: bold;
+}
+
+.chat-item {
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.ultimo-mensaje {
+  color: #666;
+  font-size: 14px;
+}
+

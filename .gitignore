@@ -1,0 +1,12 @@
+# Angular / Ionic
+frontend/node_modules/
+frontend/www/
+frontend/dist/
+frontend/.env
+
+# Spring Boot
+backend/target/
+backend/*.log
+
+# Otros
+.DS_Store

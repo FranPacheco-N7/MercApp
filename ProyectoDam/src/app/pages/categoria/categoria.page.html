@@ -1,0 +1,165 @@
+<ion-header>
+  <app-header></app-header>
+</ion-header>
+
+<ion-content class="ion-padding" (ionScroll)="onScroll($event)" (touchstart)="onTouch()" scrollEvents="true">
+
+
+  
+  <!-- Sticky search bar -->
+  <div class="search-bar" [class.visible]="showSearchBar" (touchstart)="onSearchBarTouch($event)">
+    <ion-icon name="search-outline" class="icono"></ion-icon>
+    <input type="text" placeholder="Buscar en {{categoriaNombre}}..." 
+
+    [(ngModel)]="busqueda" 
+    (ngModelChange)="onBusquedaChange($event)" class="input-busqueda"/>
+  </div>
+
+<div *ngIf="busqueda; else contenidoInicial">
+
+
+<div class="header-row">
+<h1 class="categoria-titulo">
+  {{ subcategoriaNombre }}
+</h1>
+  <!-- PANEL DE FILTROS-->
+    <div class="filtro-container" (touchstart)="onSearchBarTouch($event)">
+      <ion-button class="filtros" fill="outline" (click)="toggleFiltroMenu()" >
+        Filtros
+      </ion-button>
+
+      <div class="radial-menu" *ngIf="menuActivo">
+    <!-- RANGO -->
+    <div class="option-item" (click)="toggleFiltro('rango')" >
+      <div 
+        class="circle-option"
+        [class.active]="filtros.rango">
+      </div>
+      <span>Rango</span>
+    </div>
+
+      <!-- Inputs solo si está seleccionado -->
+    <div class="range-inputs" *ngIf="filtros.rango">
+      <ion-input 
+        type="number" 
+        inputmode="numeric"
+      (keydown)="blockInvalidKeys($event)"
+        placeholder="Min"
+        (ionInput)="onMinChange($event)"
+        [(ngModel)]="minValor" 
+        (ngModelChange)="onBusquedaChange($event)" 
+
+        >
+      </ion-input>
+
+      <ion-input 
+        type="number" 
+        inputmode="numeric"
+        pattern="[0-9]*"
+        min="0"
+        placeholder="Max"
+        (ionInput)="onMaxChange($event)"
+
+        [(ngModel)]="maxValor" 
+        (ngModelChange)="onBusquedaChange($event)" 
+        >
+      </ion-input>
+    </div>
+
+    <div class="option-item" (click)="toggleFiltro('mayor')">
+      <div 
+        class="circle-option"
+        [class.active]="filtros.mayor">
+      </div>
+      <span>Alto</span>
+    </div>
+
+    <div class="option-item" (click)="toggleFiltro('menor')">
+      <div 
+        class="circle-option"
+        [class.active]="filtros.menor">
+      </div>
+      <span>Bajo</span>
+    </div>
+
+</div>
+</div>
+  </div>
+   
+  <h3>Resultados</h3>
+  
+  <div class="ultimos-productos" >
+    <div class="producto-card" *ngFor="let producto of productosFiltrados">
+      <img [src]="producto.imagenUrl"/>
+      <h4>{{ producto.nombre }}</h4>
+      <p>{{ producto.precio | currency:'EUR':'symbol' }}</p>
+    </div>
+  </div>
+
+</div>
+
+  <ng-template #contenidoInicial>
+  <div class="header-row">
+<h1 class="categoria-titulo">
+  {{ subcategoriaNombre }}
+</h1>
+ 
+  </div>
+
+
+  <div *ngIf="!subcategoriaId">
+  <h3>Subcategorias de {{ categoriaNombre }}</h3>
+  <div class="scroll-horizontal">
+  <div class="slide-producto" *ngFor="let subcategoria of subCategorias"> 
+    <img (click)="irASubcategoria(subcategoria)"   [src]="subcategoria.imagenPath" alt="Subcategoria"/>
+    <h4>{{ subcategoria.nombre }}</h4>
+  </div>
+  </div>
+  </div>
+
+
+  <!-- Carrousel perfiles destacados -->
+  <h3>Perfiles destacados</h3>
+<div class="scroll-horizontal">
+  
+  <div class="slide-perfil" *ngFor="let perfil of perfilesDestacados">
+  <ion-card 
+  class="perfiles" 
+  [routerLink]="['/perfil', perfil.id]" 
+  routerDirection="forward"
+>
+  <ion-img [src]="perfil.fotoUrl"></ion-img>
+  <ion-card-content>
+    <h4>{{ perfil.nick }}</h4>
+    <p>{{ perfil.localidad }}</p>
+  </ion-card-content>
+</ion-card>
+  </div>
+</div>
+
+<h3>Productos destacados</h3>
+<div class="scroll-horizontal">
+  <div class="slide-producto" *ngFor="let producto of productosDestacados">
+    <a [routerLink]="['/producto', producto.id]">
+    <img [src]="producto.imagenUrl" alt="Producto"/>
+    </a>
+    <h4>{{ producto.nombre }}</h4>
+    <p>{{ producto.precio | currency:'EUR':'symbol' }}</p>
+  </div>
+</div>
+
+
+  <!-- Últimos productos (grid de 2) -->
+  <h3>Últimos productos</h3>
+  <div class="ultimos-productos">
+    <div class="producto-card" *ngFor="let producto of ultimosProductos">
+      <a [routerLink]="['/producto', producto.id]">
+      <img [src]="producto.imagenUrl" alt="Producto"/>
+      </a>
+      <h4>{{ producto.nombre }}</h4>
+      <p>{{ producto.precio | currency:'EUR':'symbol' }}</p>
+    </div>
+  </div>
+
+  </ng-template>
+</ion-content>

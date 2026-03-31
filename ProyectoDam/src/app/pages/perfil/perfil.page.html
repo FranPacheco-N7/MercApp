@@ -1,0 +1,102 @@
+<ion-header>
+  <app-header></app-header>
+</ion-header>
+<ion-content class="ion-padding">
+
+  <!-- Header perfil con foto, nombre y botón de editar -->
+  <div class="perfil-header" *ngIf="usuarioBack">
+    <div class="perfil-foto">
+      <img [src]="usuarioBack.fotoUrl" alt="Foto de perfil"/>
+    </div>
+    <div class="perfil-nombre">
+      <h2>{{ usuarioBack.nombre }}</h2>
+    </div>
+       <!-- Datos extra del usuario -->
+  <div class="perfil-datos" *ngIf="usuarioBack">
+    <p>
+      <ion-icon name="calendar-outline"></ion-icon>
+      Registrado el {{ usuarioBack.fechaRegistro| date:'dd/MM/yyyy' }}
+    </p>
+
+    <p>
+      <ion-icon name="location-outline" *ngIf="usuarioBack"></ion-icon>
+      Localidad: {{ usuarioBack.localidad }}
+    </p>
+
+    <p>
+      <ion-icon name="pricetag-outline"></ion-icon>
+      {{ usuarioBack.cantidadProductos }} productos vendidos
+    </p>
+
+    <div class="valoracion" *ngIf="usuarioBack">
+      <p>Valoracion media: </p>
+      <span class="estrellas">
+    <ng-container *ngFor="let estrella of [1,2,3,4,5]">
+      <span *ngIf="estrella <= usuarioBack.valoracionMedia">⭐️</span>
+      <span *ngIf="estrella > usuarioBack.valoracionMedia">☆</span>
+    </ng-container>
+  </span>
+      <span class="nota-media">
+        {{ usuarioBack.valoracionMedia | number:'1.1-1' }}
+      </span>
+    </div>
+  </div>
+
+      <!-- Icono engranaje solo si es propio usuario -->
+      <ion-button *ngIf="esPropioUsuario" fill="clear" class="editar-btn">
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button>
+    
+  </div>
+
+  <!-- Carrousel últimos artículos subidos -->
+  <h3>Últimos artículos subidos</h3>
+  <div class="scroll-horizontal">
+    <div class="slide-producto" *ngFor="let producto of ultimosArticulos">
+       <a [routerLink]="['/producto', producto.id]">
+      <img [src]="producto.imagenUrl" alt="{{ producto.nombre }}"/>
+      </a>
+      <h4>{{ producto.nombre }}</h4>
+      <p>{{ producto.precio | currency:'EUR':'symbol' }}</p>
+      
+    </div>
+  </div>
+
+  <!-- Reseñas recibidas -->
+  <h3>Reseñas recibidas</h3>
+  <ion-list>
+    <ion-item *ngFor="let resena of resenasRecibidas">
+      <ion-thumbnail slot="start">
+        <a [routerLink]="['/producto', resena.productoId]">
+          <img [src]="resena.imagenProducto" alt="Producto"/>
+        </a>
+      </ion-thumbnail>
+      
+      <ion-label>
+       <h3>
+  <a [routerLink]="['/perfil', resena.usuarioId]" class="no-link-style">
+
+     {{ resena.usuarioNick }}
+</a>
+<h4>
+  <span class="estrellas">
+    <ng-container *ngFor="let estrella of [1,2,3,4,5]">
+      <span *ngIf="estrella <= resena.puntuacion">⭐️</span>
+      <span *ngIf="estrella > resena.puntuacion">☆</span>
+    </ng-container>
+  </span>
+</h4>
+
+   
+
+  
+</h3>
+ <a [routerLink]="['/producto', resena.productoId]" class="no-link-style">
+        <p><small>{{ resena.fecha }}</small></p>
+        <p><em>{{ resena.comentario }}</em></p>
+        </a>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

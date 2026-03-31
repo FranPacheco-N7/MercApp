@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  height: 50px;       /* solo ocupa el alto del toolbar */
+  z-index: 10;        /* encima del contenido, pero no bloquea clicks */
+  pointer-events: auto;
+}
+
+ion-toolbar {
+  --background: linear-gradient(to right, #636363, #03030a);
+  --color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  
+}
+
+ion-button {
+  --color: white; /* iconos y texto */
+  border-radius: 20px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+ion-button:hover {
+  transform: scale(1.1);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+ion-button ion-icon {
+  transition: transform 0.3s ease;
+}
+
+ion-button:hover ion-icon {
+  transform: rotate(15deg) scale(1.2);
+}
+
+ion-title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+ion-menu {
+  --width: 100px; /* ancho del menú */
+  
+}
+
+
+ion-menu ion-button {
+  --background: #ffffff;
+  --color: #000000;
+  --border-radius: 0px; /* opcional, si quieres sin redondear */
+}
+
+ion-header {
+  padding-top: 20px;  /* Ajusta a lo que te guste */
+}
+
+ion-list {
+
+  padding-top: 20px;
+}

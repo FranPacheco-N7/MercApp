@@ -1,0 +1,36 @@
+ion-content {
+  display: flex;
+  justify-content: center; /* centra horizontalmente */
+}
+
+
+.titulo-home {
+  text-align: center;
+  margin-top: 30px;
+  font-weight: bold;
+}
+
+.subtitulo-home {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.card-home {
+  border-radius: 16px;
+  text-align: center;
+  margin: 0 20px;
+}
+
+ion-item {
+  margin-top: 10px;
+}
+
+
+ion-select {
+  top: 20%;  
+}
+
+ion-input {
+  top: 20%;  
+}

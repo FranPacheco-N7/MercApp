@@ -1,0 +1,59 @@
+<ion-header>
+  <app-header></app-header>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+
+
+  <h2 class="titulo-home">Nuevo Producto</h2>
+  <p class="subtitulo-home">Rellena los datos para añadir un producto</p>
+
+  <ion-card class="card-home">
+    <ion-card-content>
+
+      <!-- Categoría -->
+      <ion-item>
+        <ion-label position="floating">Categoría</ion-label>
+        <ion-select class="select" interface="popover" placeholder="Selecciona una categoría">
+          <ion-select-option value="cat1">Categoría 1</ion-select-option>
+          <ion-select-option value="cat2">Categoría 2</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Subcategoría -->
+      <ion-item>
+        <ion-label position="floating">Subcategoría</ion-label>
+        <ion-select interface="popover" placeholder="Selecciona una subcategoría">
+          <ion-select-option value="sub1">Subcategoría 1</ion-select-option>
+          <ion-select-option value="sub2">Subcategoría 2</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Nombre del producto -->
+      <ion-item>
+        <ion-label position="floating">Nombre del producto</ion-label>
+        <ion-input type="text"></ion-input>
+      </ion-item>
+
+      <!-- Descripción -->
+      <ion-item>
+        <ion-label position="floating">Descripción</ion-label>
+        <ion-textarea rows="4"></ion-textarea>
+      </ion-item>
+
+      <!-- Precio -->
+      <ion-item>
+        <ion-label position="floating">Precio (€)</ion-label>
+        <ion-input type="number"></ion-input>
+      </ion-item>
+
+      <!-- Botón Añadir producto -->
+      <ion-button expand="block" color="success" style="margin-top: 20px;">
+        Añadir Producto
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

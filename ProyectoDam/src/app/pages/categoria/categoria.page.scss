@@ -1,0 +1,204 @@
+ion-content {
+  --padding-top: 50px; /* o lo que necesites */
+}
+
+.search-bar {
+  position: fixed;
+  top: 120px;
+  left: 50%;                
+  transform: translateX(-50%) translateY(-150%);
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  background: #1e1e1e;
+  padding: 12px 16px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+  opacity: 0;
+  width: 90%;
+  max-width: 500px;
+
+  pointer-events: none;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.search-bar.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.scroll-horizontal {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding-bottom: 10px;
+  -webkit-overflow-scrolling: touch; /* para scroll suave en iOS */
+}
+
+.input-busqueda {
+  border: none;
+  outline: none;
+  flex: 1;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+  margin-left: 8px;
+}
+
+.icono {
+  font-size: 20px;
+  margin-right: 10px;
+  color: #666;
+}
+
+.categoria-titulo {
+  margin-bottom: 12px;
+}
+
+
+.filtros-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Espacio entre botón de filtros y opciones */
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.filtro-container {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding-top: 16px;
+}
+
+.radial-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;   /* espacio entre círculo y texto */
+  cursor: pointer;
+}
+
+.circle-option {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #444;
+  flex-shrink: 0; /* evita que se deforme */
+  transition: all 0.2s ease;
+}
+
+.circle-option.active {
+  background-color: #444;
+}
+
+.range-inputs {
+  display: flex;
+  gap: 2px;
+  margin-left: 26px; /* alineado con el texto */
+  margin-bottom: 8px;
+}
+
+.range-inputs ion-input {
+  width: 70px;
+  --padding-start: 6px;
+  --padding-end: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+/* Slides perfiles y productos */
+.slide-perfil, .slide-producto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slide-perfil img, .slide-producto img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+
+
+.scroll-horizontal::-webkit-scrollbar {
+  display: none; /* opcional: oculta scrollbar */
+}
+
+
+.perfiles{
+  text-align: center;
+  border-radius: 16px;
+  width: 100%;
+  cursor: pointer;
+  position:relative;
+}
+
+.perfiles ion-img {
+  height: 120px;
+  object-fit: cover;
+}
+
+.slide-perfil, .slide-producto {
+  min-width: 200px;
+  max-width: 200px;   /* 👈 esto faltaba */
+  flex-shrink: 0;
+}
+
+
+
+/* Últimos productos grid 2 columnas */
+.ultimos-productos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.producto-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* asegura que el contenido esté arriba */
+  
+}
+
+.producto-card img {
+  width: 100%;
+  height: auto; /* ajusta la altura automáticamente */
+  aspect-ratio: 1 / 1; /* mantiene proporción cuadrada */
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.producto-card h4, .producto-card p {
+  margin: 4px 0;
+  color: #000; /* asegúrate de que el texto sea visible */
+  text-align: center;
+}
+
+.producto-card h4 {
+  font-weight: 600;
+  font-size: 16px;
+}
+.producto-card p {
+  font-weight: 500;
+  font-size: 14px;
+}
+

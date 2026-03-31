@@ -1,0 +1,62 @@
+<ion-header>
+  <app-header></app-header>
+</ion-header>
+<ion-content class="ion-padding" style="margin-top: 56px;"> <!-- ajusta según altura de header -->
+
+  <!-- Imagen del producto -->
+  <div class="producto-imagen">
+    <img [src]="producto?.imagenUrl" alt="Producto">
+  </div>
+
+  <!-- Nombre, estado y precio -->
+  <div class="producto-info">
+    <h2>{{ producto?.nombre}}</h2>
+    <p class="estado">Estado: {{ producto?.estado }}</p>
+    <p class="precio">{{ producto?.precio | currency:'EUR':'symbol' }}</p>
+  </div>
+
+  <!-- Usuario vendedor -->
+   <ng-container *ngIf="usuario">
+  <ion-card class="usuario-card">
+    <ion-card-content>
+      <div class="usuario-info">
+        <img class="usuario-imagen" [src]="usuario.fotoUrl" alt="Usuario">
+        <div class="usuario-texto">
+          <h3>{{ usuario.nick}}</h3>
+           <span class="estrellas">
+    <ng-container *ngFor="let estrella of [1,2,3,4,5]">
+      <span *ngIf="estrella <= usuario.valoracionMedia">⭐️</span>
+      <span *ngIf="estrella > usuario.valoracionMedia">☆</span>
+    </ng-container>
+  </span>
+        </div>
+         <!-- QUÉ HOSTIAS PASA -->
+        <a [routerLink]="['/perfil', usuario.id]">
+        <ion-button color="primary" fill="solid" class="chat-btn">
+          <p>Ir al perfil</p>
+        </ion-button>
+        </a>
+
+      </div>
+    </ion-card-content>
+  </ion-card>
+  </ng-container>
+
+  <!-- Descripción del producto -->
+  <ion-card class="descripcion-card">
+    <ion-card-header>
+      <ion-card-title>Descripción</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ producto?.descripcion }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Botón de comprar siempre visible abajo -->
+  <div class="boton-comprar">
+    <ion-button expand="block" color="success">
+      Comprar
+    </ion-button>
+  </div>
+
+</ion-content>

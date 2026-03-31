@@ -1,0 +1,68 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+.no-link-style {
+  color: inherit;                 /* Hereda el color normal */
+  text-decoration: none;          /* Sin subrayado */
+  cursor: pointer;                /* Indica clickeable */
+  transition: color 0.2s ease, transform 0.1s ease, filter 0.1s ease;
+}
+
+/* Solo para escritorio, efecto hover, solo al pasar el cursor */
+// Lo que se ponga después de media son las condiciones que deben cumplirse para realizar el efecto, en este caso
+// que el dispositivo permite detectar hover (pasar el raton por encima) y pointer fine que sea preciso.
+// Normalmente los dos se aplican a puntero de ratón.
+@media (hover: hover) and (pointer: fine) {
+  .no-link-style:hover {
+    color: #3880ff;               /* Cambio de color discreto */
+    transform: scale(1.03);       /* Pequeño aumento */
+  }
+}
+
+/* Para toque/clic, funciona en móviles, solo al hacer clic/tocar*/
+.no-link-style:active {
+  transform: scale(0.97);         /* Efecto de “presionar” */
+  filter: brightness(0.95);       /* Oscurece ligeramente para feedback */
+}
+
+.fab-up {
+  bottom: 30px;
+}
+
+
+

@@ -1,0 +1,43 @@
+<ion-header>
+  <app-header></app-header>
+</ion-header>
+<ion-content class="ion-padding" style="margin-top: 56px;">
+
+  <!-- Barra de búsqueda fija 
+  <div class="search-bar">
+    <ion-icon name="search-outline" class="icono"></ion-icon>
+    <input
+      type="text"
+      placeholder="Buscar compras..."
+      [(ngModel)]="busqueda"
+      class="input-busqueda"
+    />
+  </div> -->
+
+  <h1>Categorias</h1>
+
+
+<div class="lista-categorias" *ngIf="subcategoriaActiva.length === 0">
+  <div
+    class="categoria-item"
+    *ngFor="let cat of categorias"
+    (click)="irACategoria(cat)"
+  >
+   <img [src]="cat.imagenPath" alt="Categoria" />
+    <span>{{ cat.nombre }}</span>
+  </div>
+</div>
+
+<!-- Lista de subcategorías -->
+<div class="lista-categorias" *ngIf="subCategorias.length > 0">
+  <div
+    class="categoria-item"
+    *ngFor="let sub of subCategorias"
+    (click)="irASubcategoria(sub)"  
+  >
+    <img [src]="sub.imagenPath" alt="Subcategoria" />
+    <span>{{ sub.nombre }}</span>
+  </div>
+</div>
+
+</ion-content>
